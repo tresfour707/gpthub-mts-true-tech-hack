@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: gpthub-webui
+    ports:
+      - "3000:8080"
+    volumes:
+      - ./pipes:/app/backend/open_webui/functions/pipes
+      - open-webui-data:/app/backend/data
+    environment:
+      - MWS_API_KEY=${MWS_API_KEY}
+    restart: unless-stopped
+
+volumes:
+  open-webui-data:
