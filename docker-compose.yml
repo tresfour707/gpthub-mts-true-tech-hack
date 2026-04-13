@@ -7,7 +7,7 @@ services:
     ports:
       - "3000:8080"
     volumes:
-      - ./pipes:/app/backend/open_webui/functions/pipes
+      - ./ML:/app/backend/open_webui/functions/ML
       - open-webui-data:/app/backend/data
     environment:
       - MWS_API_KEY=${MWS_API_KEY}
